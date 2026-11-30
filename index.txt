@@ -1,0 +1,4 @@
+method : GET | Url : /api/v1/events/1 | Time : 1795942369636 
+method : PATCH | Url : /api/v1/events | Time : 1795953725307 
+method : POST | Url : /api/v1/events/2 | Time : 1795981452049 
+method : POST | Url : /api/v1/events/2 | Time : 1795981513014 
