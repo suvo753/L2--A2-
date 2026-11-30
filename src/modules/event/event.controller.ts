@@ -221,6 +221,14 @@ const delete_event = async (req: Request, res: Response) => {
 
 
 
+
+
+
+
+
+
+
+
 export const event_controller = {
     create_event, 
     get_all_event,

@@ -223,14 +223,14 @@ const delete_db = async (id: string, organizer_id: number) => {
     }
 
     // 3. Confirmed Booking Check
-    // const bookings = await pool.query(`
-    //     SELECT * FROM bookings
-    //     WHERE event_id = $1 AND status = 'confirmed'
-    // `, [id]);
+    const bookings = await pool.query(`
+        SELECT * FROM bookings
+        WHERE event_id = $1 AND status = 'confirmed'
+    `, [id]);
 
-    // if (bookings.rows.length > 0) {
-    //     throw n ew Error("Event Has Confirmed Bookings");
-    // }
+    if (bookings.rows.length > 0) {
+        throw new Error("Event Has Confirmed Bookings");
+    }
 
     // 4. Delete Event
     await pool.query(`
@@ -247,10 +247,23 @@ const delete_db = async (id: string, organizer_id: number) => {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 export const event_service = {
     create_event_db,
     get_all_event_db,
     get_single_data,
     update_db,
-    delete_db
+    delete_db,
+
+
 };
