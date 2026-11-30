@@ -86,10 +86,53 @@ const create_booking = async (payload: any, attendee_id: number) => {
 
 };
 
+const get_booking_data_db= async(attendee_id: number)=>{
+
+    const result = await pool.query(`
+
+        SELECT * FROM bookings WHERE attendee_id = $1
+        
+        
+        `,[attendee_id]);
+
+
+    const bookingData = [];
+
+    // 3. Get Event Data
+    for (const booking of result.rows) {
+
+        const event = await pool.query(`
+            SELECT id, title, date, location
+            FROM events
+            WHERE id = $1
+        `, [booking.event_id]);
+
+        // 4. Create Booking Object
+        bookingData.push({
+            id: booking.id,
+
+            event: event.rows[0],
+
+            tickets_booked: booking.tickets_booked,
+
+            total_price: booking.total_price,
+
+            status: booking.status,
+
+            created_at: booking.created_at
+        });
+
+    }
+
+    return bookingData;
+
+}
+
 
 export const booking_service = {
     
     create_booking,
+    get_booking_data_db
     
 
 }

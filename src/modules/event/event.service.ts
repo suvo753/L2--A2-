@@ -81,7 +81,6 @@ const get_single_data = async(id:string)=> {
 
 const update_db = async (payload: any, id: string, organizer_id: number) => {
 
-    // 1. Event Check
     const event = await pool.query(`
         SELECT * FROM events WHERE id = $1
     `, [id]);
@@ -90,17 +89,16 @@ const update_db = async (payload: any, id: string, organizer_id: number) => {
         throw new Error("Not Found");
     }
 
-    // 2. Organizer Check
     if (event.rows[0].organizer_id !== organizer_id) {
         throw new Error("User Not Found");
     }
 
-    // 3. Empty Body Check
+  
     if (Object.keys(payload).length === 0) {
         throw new Error("No Data Provided");
     }
 
-    // 4. Update Data
+
     const updateData: any = {};
 
     if (payload.title !== undefined) {
@@ -131,12 +129,12 @@ const update_db = async (payload: any, id: string, organizer_id: number) => {
         updateData.price = payload.price;
     }
 
-    // 5. Check Update Data
+    
     if (Object.keys(updateData).length === 0) {
         throw new Error("Invalid Update Data");
     }
 
-    // 6. Total Seats Check
+    
     if (updateData.total_seats !== undefined) {
 
         if (updateData.total_seats <= 0) {
@@ -148,24 +146,24 @@ const update_db = async (payload: any, id: string, organizer_id: number) => {
         }
 
         // Check Booked Seats
-        // const booked = await pool.query(`
-        //     SELECT COALESCE(SUM(tickets_booked), 0) AS total
-        //     FROM bookings
-        //     WHERE event_id = $1 AND status = 'confirmed'
-        // `, [id]);
+        const booked = await pool.query(`
+            SELECT COALESCE(SUM(tickets_booked), 0) AS total
+            FROM bookings
+            WHERE event_id = $1 AND status = 'confirmed'
+        `, [id]);
 
-        // const total_booked = Number(booked.rows[0].total);
+        const total_booked = Number(booked.rows[0].total);
 
-        // const available_seats = updateData.total_seats - total_booked;
+        const available_seats = updateData.total_seats - total_booked;
 
-        // if (available_seats < 0) {
-        //     throw new Error("Not Enough Seats");
-        // }
+        if (available_seats < 0) {
+            throw new Error("Not Enough Seats");
+        }
 
-        // updateData.available_seats = available_seats;
+        updateData.available_seats = available_seats;
     }
 
-    // 7. Price Check
+
     if (updateData.price !== undefined) {
 
         if (updateData.price < 0) {
@@ -174,7 +172,6 @@ const update_db = async (payload: any, id: string, organizer_id: number) => {
 
     }
 
-    // 8. Update Query
     const result = await pool.query(`
         UPDATE events
         SET
