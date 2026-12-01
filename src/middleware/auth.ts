@@ -15,15 +15,13 @@ const auth = (...role : string[])=>{
     try {
         const token = req.headers.authorization;
 
-        if(!token){
-
-            sendResponse(res,{
-                statuscode : 401,
-                success : false,
-                message : "Unauthorized User"
-            })
-
-        }
+         if (!token) {
+          return sendResponse(res, {
+          statuscode: 401,
+          success: false,
+          message: "Unauthorized User"
+        });
+}
 
 
         const decode = Jwt.verify(token as string,config.jwt_secret) as JwtPayload ;
@@ -77,6 +75,9 @@ const auth = (...role : string[])=>{
 
         
     } catch (error) {
+
+
+        
         
     }
 

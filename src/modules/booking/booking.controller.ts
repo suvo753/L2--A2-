@@ -94,7 +94,7 @@ const cancel_booking = async (req: Request, res: Response) => {
         const result = await booking_service.cancel_booking_db(
             id as string, 
             req.user.id
-            
+
         );
 
         return res.status(200).json({
@@ -106,31 +106,44 @@ const cancel_booking = async (req: Request, res: Response) => {
     } catch (error: any) {
 
         if (error.message === "Invalid Booking ID") {
-            return res.status(400).json({
-                success: false,
-                message: error.message
-            });
+
+
+            return sendResponse(error, {
+                statuscode : 400,
+                success : false ,
+                message : error.message
+            })
+
+
+    
         }
 
         if (error.message === "Event Already Started") {
-            return res.status(400).json({
-                success: false,
-                message: error.message
-            });
+
+
+                return sendResponse(error, {
+                statuscode : 400,
+                success : false ,
+                message : error.message
+            })
         }
 
         if (error.message === "Booking Not Found") {
-            return res.status(404).json({
-                success: false,
-                message: error.message
-            });
+         return sendResponse(error, {
+                statuscode : 404,
+                success : false ,
+                message : error.message
+            })
         }
 
         if (error.message === "Forbidden") {
-            return res.status(403).json({
-                success: false,
-                message: "You cannot cancel another user's booking"
-            });
+
+
+                return sendResponse(res, {
+                statuscode : 403,
+                success : false ,
+                message : "You cannot cancel another user's booking"
+            })
         }
 
         if (error.message === "Already Cancelled") {
@@ -138,14 +151,14 @@ const cancel_booking = async (req: Request, res: Response) => {
                 success: false,
                 message: error.message
             });
+
+
+            
+
+
+            
         }
 
-        console.log(error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Something went wrong"
-        });
 
     }
 };
