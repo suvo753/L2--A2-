@@ -77,8 +77,85 @@ const get_booking_data = async (req: Request, res: Response) => {
 
 
 
+
+const cancel_booking = async (req: Request, res: Response) => {
+
+    try {
+
+        if (!req.user) {
+            return res.status(401).json({
+                success: false,
+                message: "Unauthorized User"
+            });
+        }
+
+        const { id } = req.params;
+
+        const result = await booking_service.cancel_booking_db(
+            id as string, 
+            req.user.id
+            
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Booking cancelled successfully",
+            data: result
+        });
+
+    } catch (error: any) {
+
+        if (error.message === "Invalid Booking ID") {
+            return res.status(400).json({
+                success: false,
+                message: error.message
+            });
+        }
+
+        if (error.message === "Event Already Started") {
+            return res.status(400).json({
+                success: false,
+                message: error.message
+            });
+        }
+
+        if (error.message === "Booking Not Found") {
+            return res.status(404).json({
+                success: false,
+                message: error.message
+            });
+        }
+
+        if (error.message === "Forbidden") {
+            return res.status(403).json({
+                success: false,
+                message: "You cannot cancel another user's booking"
+            });
+        }
+
+        if (error.message === "Already Cancelled") {
+            return res.status(409).json({
+                success: false,
+                message: error.message
+            });
+        }
+
+        console.log(error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Something went wrong"
+        });
+
+    }
+};
+
+
+
+
 export const booking_controller = {
     create_booking,
-    get_booking_data
+    get_booking_data,
+    cancel_booking
     
 } 

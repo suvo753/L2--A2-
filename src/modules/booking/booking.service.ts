@@ -129,10 +129,104 @@ const get_booking_data_db= async(attendee_id: number)=>{
 }
 
 
+
+
+
+
+const cancel_booking_db = async (id: string, attendee_id: number) => {
+
+    if (!Number.isInteger(Number(id)) || Number(id) <= 0) {
+        throw new Error("Invalid Booking ID");
+    }
+
+    const client = await pool.connect();
+
+    try {
+
+        await client.query("BEGIN");
+
+        // Find booking
+        const booking = await client.query(`
+            SELECT * FROM bookings
+            WHERE id = $1
+            FOR UPDATE
+        `, [id]);
+
+        if (booking.rows.length === 0) {
+            throw new Error("Booking Not Found");
+        }
+
+        // Check owner
+        if (Number(booking.rows[0].attendee_id) !== Number(attendee_id)) {
+            throw new Error("Forbidden");
+        }
+
+        // Check status
+        if (booking.rows[0].status === "cancelled") {
+            throw new Error("Already Cancelled");
+        }
+
+        // Find event
+        const event = await client.query(`
+            SELECT date FROM events
+            WHERE id = $1
+            FOR UPDATE
+        `, [booking.rows[0].event_id]);
+
+        if (event.rows.length === 0) {
+            throw new Error("Event Not Found");
+        }
+
+        // Check event date
+        if (new Date(event.rows[0].date).getTime() <= Date.now()) {
+            throw new Error("Event Already Started");
+        }
+
+        // Return tickets to event
+        await client.query(`
+            UPDATE events
+            SET available_seats = available_seats + $1,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE id = $2
+        `, [
+            booking.rows[0].tickets_booked,
+            booking.rows[0].event_id
+        ]);
+
+        // Cancel booking
+        const result = await client.query(`
+            UPDATE bookings
+            SET status = $1,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE id = $2
+            RETURNING *
+        `, ["cancelled", id]);
+
+        await client.query("COMMIT");
+
+        return result.rows[0];
+
+    } catch (error) {
+
+        await client.query("ROLLBACK");
+
+        throw error;
+
+    } finally {
+
+        client.release();
+
+    }
+};
+
+
+
+
 export const booking_service = {
     
     create_booking,
-    get_booking_data_db
+    get_booking_data_db,
+    cancel_booking_db
     
 
 }
