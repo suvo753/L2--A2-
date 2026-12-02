@@ -18,6 +18,8 @@ const register_db = async (payload : register_data ) => {
         
         ` , [name,email,hash_password,role]) ;
 
+        delete result.rows[0].password ;
+
         return result;
 }
 
@@ -61,7 +63,7 @@ const Login_db = async (payload :login_data)=> {
         }
 
 
-        const token = await Jwt.sign(user_payload,config.jwt_secret, {expiresIn : "30d" })
+        const token = await Jwt.sign(user_payload,config.jwt_secret, {expiresIn : "7d" })
         delete user.rows[0].password;
 
         return {token, user: user.rows[0]}

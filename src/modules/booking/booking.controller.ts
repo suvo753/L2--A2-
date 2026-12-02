@@ -28,7 +28,7 @@ const create_booking = async (req: Request, res: Response) => {
 
     } catch (error: any) {
 
-       sendResponse(error, {
+      return  sendResponse(error, {
         statuscode: 404,
         success :false ,
         message : error.message,

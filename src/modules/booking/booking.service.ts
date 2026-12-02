@@ -145,7 +145,7 @@ const cancel_booking_db = async (id: string, attendee_id: number) => {
 
         await client.query("BEGIN");
 
-        // Find booking
+    
         const booking = await client.query(`
             SELECT * FROM bookings
             WHERE id = $1
@@ -156,17 +156,17 @@ const cancel_booking_db = async (id: string, attendee_id: number) => {
             throw new Error("Booking Not Found");
         }
 
-        // Check owner
+        
         if (Number(booking.rows[0].attendee_id) !== Number(attendee_id)) {
             throw new Error("Forbidden");
         }
 
-        // Check status
+       
         if (booking.rows[0].status === "cancelled") {
             throw new Error("Already Cancelled");
         }
 
-        // Find event
+  
         const event = await client.query(`
             SELECT date FROM events
             WHERE id = $1
@@ -177,12 +177,12 @@ const cancel_booking_db = async (id: string, attendee_id: number) => {
             throw new Error("Event Not Found");
         }
 
-        // Check event date
+     
         if (new Date(event.rows[0].date).getTime() <= Date.now()) {
             throw new Error("Event Already Started");
         }
 
-        // Return tickets to event
+       
         await client.query(`
             UPDATE events
             SET available_seats = available_seats + $1,
@@ -193,7 +193,7 @@ const cancel_booking_db = async (id: string, attendee_id: number) => {
             booking.rows[0].event_id
         ]);
 
-        // Cancel booking
+       
         const result = await client.query(`
             UPDATE bookings
             SET status = $1,

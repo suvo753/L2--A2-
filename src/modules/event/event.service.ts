@@ -145,7 +145,7 @@ const update_db = async (payload: any, id: string, organizer_id: number) => {
             throw new Error("Invalid Total Seats");
         }
 
-        // Check Booked Seats
+     
         const booked = await pool.query(`
             SELECT COALESCE(SUM(tickets_booked), 0) AS total
             FROM bookings
@@ -214,12 +214,12 @@ const delete_db = async (id: string, organizer_id: number) => {
         throw new Error("Event Not Found");
     }
 
-    // 2. Organizer Check
+ 
     if (event.rows[0].organizer_id !== organizer_id) {
         throw new Error("User Not Found");
     }
 
-    // 3. Confirmed Booking Check
+    
     const bookings = await pool.query(`
         SELECT * FROM bookings
         WHERE event_id = $1 AND status = 'confirmed'
@@ -229,7 +229,7 @@ const delete_db = async (id: string, organizer_id: number) => {
         throw new Error("Event Has Confirmed Bookings");
     }
 
-    // 4. Delete Event
+
     await pool.query(`
         DELETE FROM events WHERE id = $1
     `, [id]);

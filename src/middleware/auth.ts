@@ -76,6 +76,12 @@ const auth = (...role : string[])=>{
         
     } catch (error) {
 
+         return sendResponse(res, {
+                statuscode: 401,
+                success: false,
+                message: "Invalid or Expired Token"
+            });
+
 
         
         

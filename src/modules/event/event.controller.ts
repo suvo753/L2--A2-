@@ -144,7 +144,7 @@ const update_data = async (req: Request, res: Response) => {
 
     } catch (error: any) {
 
-        sendResponse(res, {
+         sendResponse(res, {
             statuscode: 401,
             success : false,
             message : error.message,

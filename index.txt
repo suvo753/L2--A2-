@@ -36,3 +36,22 @@ method : PATCH | Url : /api/v1/bookings/3/cancel | Time : 1796129544249
 method : PATCH | Url : /api/v1/bookings/3/cancel | Time : 1796129570142 
 method : PATCH | Url : /api/v1/bookings/3/cancel | Time : 1796129603978 
 method : PATCH | Url : /api/v1/bookings/3/cancel | Time : 1796129616707 
+method : GET | Url : / | Time : 1796159752533 
+method : GET | Url : / | Time : 1796159794807 
+method : GET | Url : / | Time : 1796159803335 
+method : GET | Url : / | Time : 1796159805642 
+method : DELETE | Url : / | Time : 1796159830036 
+method : GET | Url : / | Time : 1796159835587 
+method : GET | Url : / | Time : 1796159861476 
+method : GET | Url : / | Time : 1796159866091 
+method : GET | Url : / | Time : 1796159872946 
+method : GET | Url : / | Time : 1796159878716 
+method : GET | Url : / | Time : 1796159907335 
+method : GET | Url : / | Time : 1796160091235 
+method : GET | Url : / | Time : 1796160098045 
+method : GET | Url : / | Time : 1796160147082 
+method : GET | Url : / | Time : 1796160156792 
+method: GET | URL: / | Time: 1796160250358
+method: GET | URL: / | Time: 1796160259687
+method: GET | URL: /favicon.ico | Time: 1796160259789
+method: GET | URL: /api/v1/events | Time: 1796160283191

@@ -8,7 +8,9 @@ const register = async(req: Request , res: Response)=>{
 
     try {
 
-        const result = await auth_service.register_db(req.body)
+        const result = await auth_service.register_db(req.body);
+
+
 
         sendResponse(res, {
             statuscode : 201,
@@ -50,7 +52,7 @@ const login = async (req:Request,res:Response)=>{
             statuscode : 201,
             success : true,
             message : "Login Successfully",
-            data : {result}
+            data : result
         })
 
 
