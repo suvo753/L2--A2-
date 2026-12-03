@@ -55,3 +55,6 @@ method: GET | URL: / | Time: 1796160250358
 method: GET | URL: / | Time: 1796160259687
 method: GET | URL: /favicon.ico | Time: 1796160259789
 method: GET | URL: /api/v1/events | Time: 1796160283191
+method: POST | URL: /api/v1/auth/signup | Time: 1796282118718
+method: POST | URL: /api/v1/auth/signup | Time: 1796282146497
+method: POST | URL: /api/v1/auth/signup | Time: 1796282168395
