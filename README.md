@@ -1,81 +1,109 @@
 # Event Management API
 
+A RESTful Event Management API built with **Node.js, Express.js, TypeScript, and PostgreSQL**. This application provides authentication, role-based authorization, event management, ticket booking, and booking cancellation with proper database transaction handling.
+
 ## Project Overview
 
-Event Management API is a backend application that allows users to create events, manage bookings, and handle event cancellations.
+The Event Management API allows users to register, log in, create and manage events, book tickets, and cancel their bookings.
 
-There are two types of users:
-- **Organizer:** Can create, update, and delete their own events.
-- **Attendee:** Can book events and manage their bookings.
+The application supports two user roles:
+
+- **Organizer:** Can create events, update and delete their own events, and manage event information.
+- **Attendee:** Can browse events, book tickets, view personal bookings, and cancel their own bookings.
+
+## Live Links
+
+- **GitHub Repository:** https://github.com/suvo753/L2--A2-
+- **Live API:** https://a2-ten-livid.vercel.app
+- **Interview Video:** [Add your interview video URL]
 
 ## Technologies Used
 
-- Node.js
-- Express.js
-- TypeScript
-- PostgreSQL
-- JWT (JSON Web Token)
-- Bcrypt
-- pg (PostgreSQL client)
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime |
+| Express.js | Backend framework |
+| TypeScript | Type-safe development |
+| PostgreSQL | Relational database |
+| `pg` | PostgreSQL client |
+| JWT | Authentication |
+| Bcrypt | Password hashing |
 
 ## Features
 
-### Authentication
-- User registration
-- User login
-- Password hashing
-- JWT-based authentication
-- Role-based authorization
+### Authentication and Authorization
+
+- User registration and login.
+- Secure password hashing using Bcrypt.
+- JWT-based authentication.
+- Role-based access control.
+- Support for Organizer and Attendee roles.
+- Protected API routes.
 
 ### Event Management
-- Create events (Organizer only)
-- Get all events
-- Get a single event with organizer information
-- Update own events (Organizer only)
-- Delete own events (Organizer only)
-- Prevent deleting events with confirmed bookings
+
+- Organizers can create events.
+- Public users can browse all events.
+- Search events using partial, case-insensitive matching.
+- Retrieve individual event details with organizer information.
+- Organizers can update their own events.
+- Organizers can delete their own events.
+- Prevent deletion of events with confirmed bookings.
+- Automatically manage available seats when event capacity changes.
 
 ### Booking Management
-- Book available events
-- Prevent users from booking their own events
-- Check event availability
-- Calculate total booking price
-- View personal bookings
-- Cancel bookings
-- Restore available seats after cancellation
 
-## API Endpoints
+- Authenticated users can book available events.
+- Users cannot book their own events.
+- Validate event existence and availability.
+- Prevent booking past events.
+- Calculate total booking price automatically.
+- Update available seats after successful booking.
+- View personal booking history with event details.
+- Cancel personal bookings.
+- Restore available seats after cancellation.
+- Prevent duplicate cancellation.
+- Use PostgreSQL transactions to maintain data consistency.
 
-### Authentication
+## API Documentation
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/v1/auth/signup` | Register a new user |
-| POST | `/api/v1/auth/login` | Login user |
+Base URL:
 
-### Events
+text
+/api/v1
 
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| POST | `/api/v1/events` | Create an event | Organizer |
-| GET | `/api/v1/events` | Get all events | Public |
-| GET | `/api/v1/events/:id` | Get single event | Public |
-| PATCH | `/api/v1/events/:id` | Update an event | Event Owner |
-| DELETE | `/api/v1/events/:id` | Delete an event | Event Owner |
 
-### Bookings
+### Authentication Routes
 
 | Method | Endpoint | Description | Access |
 |---|---|---|---|
-| POST | `/api/v1/bookings` | Create a booking | Authenticated User |
-| GET | `/api/v1/bookings` | Get own bookings | Authenticated User |
-| PATCH | `/api/v1/bookings/:id/cancel` | Cancel a booking | Booking Owner |
+| POST | `/auth/signup` | Register a new user | Public |
+| POST | `/auth/login` | Login user | Public |
+
+### Event Routes
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/events` | Create a new event | Organizer |
+| GET | `/events` | Get all events | Public |
+| GET | `/events?search=workshop` | Search events | Public |
+| GET | `/events/:id` | Get a single event | Public |
+| PATCH | `/events/:id` | Update an event | Event Owner |
+| DELETE | `/events/:id` | Delete an event | Event Owner |
+
+### Booking Routes
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/bookings` | Create a booking | Authenticated User |
+| GET | `/bookings` | Get personal bookings | Authenticated User |
+| PATCH | `/bookings/:id/cancel` | Cancel a booking | Booking Owner |
 
 ## Request Body Examples
 
-### Register User
+### 1. Register User
 
-`POST /api/v1/auth/signup`
+**POST** `/api/v1/auth/signup`
 
 json
 {
@@ -86,9 +114,20 @@ json
 }
 
 
-### Login User
+For an attendee account, use:
 
-`POST /api/v1/auth/login`
+json
+{
+  "name": "Anvir Shuvo",
+  "email": "attendee@example.com",
+  "password": "12345678",
+  "role": "attendee"
+}
+
+
+### 2. Login User
+
+**POST** `/api/v1/auth/login`
 
 json
 {
@@ -97,9 +136,13 @@ json
 }
 
 
-### Create Event
+A successful login returns an authentication token. Use that token to access protected routes.
 
-`POST /api/v1/events`
+### 3. Create Event
+
+**POST** `/api/v1/events`
+
+Requires Organizer authentication.
 
 json
 {
@@ -113,20 +156,13 @@ json
 }
 
 
-### Create Booking
+Available seats are initialized using the total seat capacity.
 
-`POST /api/v1/bookings`
+### 4. Update Event
 
-json
-{
-  "event_id": 1,
-  "tickets_booked": 2
-}
+**PATCH** `/api/v1/events/:id`
 
-
-### Update Event
-
-`PATCH /api/v1/events/:id`
+Requires authentication as the event owner.
 
 json
 {
@@ -135,17 +171,36 @@ json
 }
 
 
+Only the supported event fields can be updated.
+
+### 5. Create Booking
+
+**POST** `/api/v1/bookings`
+
+Requires authentication.
+
+json
+{
+  "event_id": 1,
+  "tickets_booked": 2
+}
+
+
+The total price is calculated automatically using the event price and requested ticket quantity.
+
 ## Authentication
 
-Protected endpoints require a JWT token in the Authorization header.
+Protected endpoints require a valid JWT token in the Authorization header.
 
-Example:
+**Bearer Token:**
 
 text
 Authorization: Bearer YOUR_JWT_TOKEN
 
 
-The API also supports sending the raw JWT token.
+The API also supports sending the raw JWT token, according to the authentication middleware implementation.
+
+Access permissions are enforced using role-based authorization and resource ownership checks.
 
 ## HTTP Status Codes
 
@@ -153,64 +208,88 @@ The API also supports sending the raw JWT token.
 |---|---|
 | 200 | Request successful |
 | 201 | Resource created successfully |
-| 400 | Bad request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
+| 400 | Invalid request or validation error |
+| 401 | Authentication required or invalid |
+| 403 | Access forbidden |
 | 404 | Resource not found |
-| 409 | Conflict |
+| 409 | Resource conflict |
 | 500 | Internal server error |
 
-## Installation and Setup
+## Database Structure
 
-### 1. Clone the Repository
+The application uses PostgreSQL with three main relational tables.
 
-bash
-git clone https://github.com/suvo753/L2--A2-.git
+### Users
 
+Stores user account information, including name, email, hashed password, role, and timestamps.
 
-### 2. Go to Project Directory
+### Events
 
-bash
-cd L2--A2-
+Stores event information, including organizer ID, title, description, category, date, location, total seats, available seats, price, and timestamps.
 
+### Bookings
 
-### 3. Install Dependencies
+Stores booking information, including event ID, attendee ID, number of tickets, total price, booking status, and timestamps.
 
-bash
-npm install
-
-
-### 4. Configure Environment Variables
-
-Create a `.env` file in the root directory and add your database connection string, server port, and JWT secret.
-
-env
-PORT=5000
-DATABASE_URL=your_postgresql_connection_string
-JWT_SECRET=your_jwt_secret
+Foreign key relationships maintain the association between users, events, and bookings.
 
 
-Use the exact environment variable names expected by your project configuration.
+## Error Handling
 
-### 5. Run the Project
+The API provides consistent JSON responses for successful requests and errors.
 
-bash
-npm run dev
+Example success response:
+
+json
+{
+  "success": true,
+  "message": "Request successful",
+  "data": {}
+}
 
 
-## Database
+Example error response:
 
-The application uses PostgreSQL and contains three main tables:
+json
+{
+  "success": false,
+  "message": "Resource not found"
+}
 
-- `users`
-- `events`
-- `bookings`
 
-Database tables are initialized when the application starts.
+Actual response messages depend on the requested endpoint and validation result.
+
+## Project Structure
+
+The project follows a modular architecture to keep routes, controllers, services, and interfaces organized.
+
+text
+src/
+├── config/
+├── middleware/
+├── modules/
+│   ├── auth/
+│   ├── event/
+│   └── booking/
+├── utils/
+└── server.ts
+
+
+## Security and Data Consistency
+
+- Passwords are hashed before storing them in the database.
+- JWT authentication protects private endpoints.
+- Role-based authorization restricts access to protected operations.
+- Parameterized SQL queries help prevent SQL injection.
+- Database transactions maintain consistency during booking and cancellation.
+- Ownership validation prevents users from modifying other users' resources.
 
 ## Author
 
-**Anvir Shuvo**
+Anvir Shuvo
 
-GitHub: https://github.com/suvo753
+- GitHub: https://github.com/suvo753
 
+---
+
+**Built with Node.js, Express.js, TypeScript, and PostgreSQL.**
