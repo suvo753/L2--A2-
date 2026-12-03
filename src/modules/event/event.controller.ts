@@ -4,7 +4,7 @@ import { event_service } from "./event.service";
 import sendResponse from "../../utils/sendresponse";
 
 
-// ================= CREATE EVENT =================
+
 
 const create_event = async (req: Request, res: Response) => {
 
@@ -45,8 +45,6 @@ const create_event = async (req: Request, res: Response) => {
 };
 
 
-// ================= GET ALL EVENTS =================
-
 const get_all_event = async (req: Request, res: Response) => {
 
     try {
@@ -78,7 +76,7 @@ const get_all_event = async (req: Request, res: Response) => {
 };
 
 
-// ================= GET SINGLE EVENT =================
+
 
 const get_single_data = async (req: Request, res: Response) => {
 
@@ -128,7 +126,6 @@ const get_single_data = async (req: Request, res: Response) => {
 };
 
 
-// ================= UPDATE EVENT =================
 
 const update_data = async (req: Request, res: Response) => {
 
@@ -210,7 +207,6 @@ const update_data = async (req: Request, res: Response) => {
 };
 
 
-// ================= DELETE EVENT =================
 
 const delete_event = async (req: Request, res: Response) => {
 
@@ -285,12 +281,9 @@ const delete_event = async (req: Request, res: Response) => {
 };
 
 
-// ================= EXPORT =================
-
 export const event_controller = {
     create_event,
     get_all_event,
     get_single_data,
     update_data,
-    delete_event
-};
+    delete_event};

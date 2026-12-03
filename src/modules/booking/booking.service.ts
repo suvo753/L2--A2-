@@ -3,9 +3,7 @@ import { pool } from "../../config/db";
 import type { create_booking_payload } from "./booking.interface";
 
 
-// ===================================
-// CREATE BOOKING
-// ===================================
+
 
 const create_booking = async (
     payload: create_booking_payload,
@@ -19,7 +17,7 @@ const create_booking = async (
         await client.query("BEGIN");
 
 
-        // 1. Validate Tickets
+   
 
         if (
             !Number.isInteger(Number(payload.tickets_booked)) ||
@@ -29,7 +27,7 @@ const create_booking = async (
         }
 
 
-        // 2. Validate Event ID
+    
 
         if (
             !Number.isInteger(Number(payload.event_id)) ||
@@ -39,7 +37,7 @@ const create_booking = async (
         }
 
 
-        // 3. Get Event and Lock Row
+     
 
         const event = await client.query(`
             SELECT *

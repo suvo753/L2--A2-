@@ -22,7 +22,7 @@ app.use('/api/v1', event_route);
 app.use('/api/v1/',booking_router)
 
 
-app.get("/", (req, res) => {
+app.get("/", (req:Request, res:Response)=> {
     res.status(200).json({
         success: true,
         message: "Welcome to Event Management API",

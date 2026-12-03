@@ -95,3 +95,10 @@ method: GET | URL: /api/v1/bookings/1 | Time: 1796291926909
 method: GET | URL: /api/v1/bookings | Time: 1796291930958
 method: PATCH | URL: /api/v1/bookings/2/cancel | Time: 1796292008523
 method: PATCH | URL: /api/v1/bookings/16/cancel | Time: 1796292042405
+method: GET | URL: /api/v1/events?search=shuvo | Time: 1796302322096
+method: GET | URL: /api/v1/events?search=shuvo | Time: 1796302332584
+method: GET | URL: /api/v1/events?search=shuvo | Time: 1796302335246
+method: GET | URL: /api/v1/events?search=advance | Time: 1796302354411
+method: GET | URL: /api/v1/events?search=next%20js | Time: 1796302399462
+method: GET | URL: /api/v1/events?search=nextjs | Time: 1796302404090
+method: GET | URL: /api/v1/events?search=next | Time: 1796302408095

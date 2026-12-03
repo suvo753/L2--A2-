@@ -9,7 +9,7 @@ const register_db = async (payload: register_data) => {
 
     const { name, email, password, role } = payload;
 
-    // Role validation
+
     if (role && role !== "attendee" && role !== "organizer") {
         throw new Error("Invalid Role");
     }
@@ -34,12 +34,12 @@ const Login_db = async (payload: login_data) => {
         SELECT * FROM users WHERE email = $1
     `, [email]);
 
-    // Check user exists
+ 
     if (user.rows.length === 0) {
         throw new Error("Invalid email or password");
     }
 
-    // Check password
+  
     const compare_password = await bcrypt.compare(
         password,
         user.rows[0].password

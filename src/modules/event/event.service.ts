@@ -3,7 +3,7 @@ import { pool } from "../../config/db";
 import type { create_event } from "./event.interface";
 
 
-// ================= CREATE EVENT =================
+
 
 const create_event_db = async (payload: create_event) => {
 
@@ -44,11 +44,8 @@ const create_event_db = async (payload: create_event) => {
         price
     ]);
 
-    return result.rows[0];
-};
+    return result.rows[0];};
 
-
-// ================= GET ALL EVENTS =================
 
 const get_all_event_db = async (search?: string) => {
 
@@ -78,7 +75,7 @@ const get_all_event_db = async (search?: string) => {
 };
 
 
-// ================= GET SINGLE EVENT =================
+
 
 const get_single_data = async (id: string) => {
 
@@ -106,13 +103,9 @@ const get_single_data = async (id: string) => {
 };
 
 
-// ================= UPDATE EVENT =================
 
-const update_db = async (
-    payload: any,
-    id: string,
-    organizer_id: number
-) => {
+
+const update_db = async ( payload: any,id: string, organizer_id: number) => {
 
     const event = await pool.query(`
         SELECT *
@@ -166,7 +159,6 @@ const update_db = async (
         throw new Error("Invalid Update Data");
     }
 
-    // Validate total seats and calculate available seats
     if (updateData.total_seats !== undefined) {
 
         if (
@@ -194,7 +186,7 @@ const update_db = async (
         updateData.available_seats = available_seats;
     }
 
-    // Validate price
+
     if (updateData.price !== undefined) {
 
         if (
@@ -237,7 +229,7 @@ const update_db = async (
 };
 
 
-// ================= DELETE EVENT =================
+
 
 const delete_db = async (id: string, organizer_id: number) => {
 
@@ -276,7 +268,7 @@ const delete_db = async (id: string, organizer_id: number) => {
 };
 
 
-// ================= EXPORT =================
+
 
 export const event_service = {
     create_event_db,

@@ -15,7 +15,7 @@ The application supports two user roles:
 
 - **GitHub Repository:** https://github.com/suvo753/L2--A2-
 - **Live API:** https://a2-ten-livid.vercel.app
-- **Interview Video:** [Add your interview video URL]
+- **Interview Video:** https://drive.google.com/file/d/11zaRs4Lj3tKF2vqlKJVeAlU8LxX7Zj5W/view?usp=sharing     or      https://drive.google.com/file/d/1j2oSt-3Vhnirlk6dNn5_lT9vqV2hOZv5/view?usp=drive_link  
 
 ## Technologies Used
 
